@@ -1,7 +1,7 @@
 # GitHub Workflow Standard: Steps
 
 Version: 0.3 (core)
-Last update: 2026-11-24
+Last update: 2026-12-06
 Decisions and constraints: `github-workflow.md`
 
 Version 0.3 holds the frozen core (D31) on a REST-only channel (D10). Text under "Extensions" is not valid: never apply it until it has been executed (D32).
@@ -43,7 +43,7 @@ The step numbers are not a strict sequence. Steps 1, 2, 4, 5, 6, 7, 8 are the li
   - Suspend: sets `Stage` to Needs Info and asks the question in a comment
 - Leaves untouched: milestone, assignee, Approval section
 - Result: the issue is accepted, closed, or waiting for clarification
-- A wanted Task with an unclear "Done when" is Accepted, not Ready: the triager writes the criterion, or the issue goes to Waiting until the author answers. Needs Info is for an issue that cannot be decided at all; Waiting is for work already wanted
+- A wanted Task with an unclear "Done when" (see "Ready criteria") is Accepted, not Ready: the triager writes the criterion, or the issue goes to Waiting until the author answers. Needs Info is for an issue that cannot be decided at all; Waiting is for work already wanted
 - Triage queue, oldest first: open issues with empty `Stage`, then Needs Info issues commented since they entered it. Until a script exists: people read it from the board (the column with no value and the Needs Info column); agents list the open issues through REST, which returns their field values, and filter locally
 - Read before writing: the triager notes the issue's open state, `Stage` and `Priority` when it reads the queue, and reads the issue again just before its first write on it. If the issue is closed, or `Stage` or `Priority` differs from what the queue showed, another seat has triaged it or is triaging it: the triager writes nothing more on that issue and takes the next one. Reading again does not make the write conditional (see "Platform constraints"): the case where two seats read the same values before either writes is a known limit, like the claim of step 5 (#30)
 
@@ -150,6 +150,7 @@ The step numbers are not a strict sequence. Steps 1, 2, 4, 5, 6, 7, 8 are the li
 | Bug | It has been reproduced, or the attached evidence (log, trace) is judged sufficient. The outcome goes in a comment |
 | Task | Its "Done when" section is clear. Set directly at triage, with no Approver |
 
+- A Task's "Done when" is clear when someone who has not discussed the issue can tell, from the issue text and the files of `develop`, whether the work is complete. It is not clear when it relies on a setting, format, standard or decision that neither the issue nor `develop` states
 - A Bug neither reproduced nor backed by evidence goes to Waiting, with a question to the reporter. With no answer it is closed as "not planned"
 
 ## Priority criteria
