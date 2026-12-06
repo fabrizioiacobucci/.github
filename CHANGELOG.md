@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The standard states when a Task's "Done when" is clear: someone who has not discussed the issue can tell from the issue text and the files of `develop` whether the work is complete (#61)
+
 ## [0.3.0] - 2026-11-24
 
 ### Changed
